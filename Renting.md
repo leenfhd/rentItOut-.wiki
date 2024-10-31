@@ -58,7 +58,7 @@ Content-Type: application/json
   "end_date": "2024-11-07",
   "code":"SAVE30"
 }
-
+```http
 ### Function: `acceptOrDenyRental`
 
 #### Purpose
