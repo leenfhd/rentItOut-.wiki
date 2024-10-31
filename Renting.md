@@ -58,43 +58,42 @@ Content-Type: application/json
   "end_date": "2024-11-07",
   "code":"SAVE30"
 }
-```http
-### Function: `acceptOrDenyRental`
 
-#### Purpose
+Function: acceptOrDenyRental
+Purpose
 This function is responsible for handling rental requests by verifying user authorization, checking the validity of the rental request, updating the rental status, and sending notifications to the renters.
 
-### Parameters
-- **Request (req)**: Contains the authorization headers and the body with rental details.
-- **Response (res)**: Used to send back HTTP responses to the client.
+Parameters
+Request (req): Contains the authorization headers and the body with rental details.
+Response (res): Used to send back HTTP responses to the client.
+Workflow
+Authorization Check:
 
-### Workflow
-1. **Authorization Check**: 
-   - Extracts the token from the `Authorization` header.
-   - Verifies the token and retrieves the user ID. Responds with a `401` status if the token is missing or invalid.
+Extracts the token from the Authorization header.
+Verifies the token and retrieves the user ID. Responds with a 401 status if the token is missing or invalid.
+Input Validation:
 
-2. **Input Validation**: 
-   - Checks for the presence of `rental_id` and `action` (expected values: `accept` or `deny`).
-   - Responds with a `400` status if either is missing. 
-   - Validates the `action` to ensure it is either `accept` or `deny`.
+Checks for the presence of rental_id and action (expected values: accept or deny).
+Responds with a 400 status if either is missing.
+Validates the action to ensure it is either accept or deny.
+Rental Existence and Ownership Check:
 
-3. **Rental Existence and Ownership Check**: 
-   - Queries the database to find the rental record based on `rental_id` and the owner's user ID. 
-   - Responds with a `404` status if the rental does not exist or if the user is not the owner.
+Queries the database to find the rental record based on rental_id and the owner's user ID.
+Responds with a 404 status if the rental does not exist or if the user is not the owner.
+Update Rental Status:
 
-4. **Update Rental Status**: 
-   - Depending on the `action`:
-     - If `accept`, updates the rental status to `ongoing` and sets the item's availability to `unavailable`.
-     - If `deny`, updates the rental status to `cancelled`.
+Depending on the action:
+If accept, updates the rental status to ongoing and sets the item's availability to unavailable.
+If deny, updates the rental status to cancelled.
+Send Notification:
 
-5. **Send Notification**: 
-   - Inserts a notification into the `notifications` table to tell the renter about the decision (either accepted or denied).
+Inserts a notification into the notifications table to inform the renter about the decision (either accepted or denied).
+Response:
 
-6. **Response**: 
-   - Sends a `200` status response with a success message and the new rental status.
-
-### Example Request
-```http
+Sends a 200 status response with a success message and the new rental status.
+Example Request
+http
+Copy code
 POST /api/rentals/decision
 Authorization: Bearer <token>
 Content-Type: application/json
