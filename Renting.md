@@ -101,6 +101,6 @@ Content-Type: application/json
 
 {
   "rental_id": 2,
-  "action": "accept" // or "deny"
+  "action": "accept" 
 }
 ```
