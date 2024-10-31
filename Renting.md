@@ -94,7 +94,7 @@ This function is responsible for handling rental requests by verifying user auth
    - Sends a 200 status response with a success message and the new rental status.
 
 ### Example Request
-http
+```http
 POST /api/rentals/decision
 Authorization: Bearer <token>
 Content-Type: application/json
@@ -103,4 +103,4 @@ Content-Type: application/json
   "rental_id": 2,
   "action": "accept" // or "deny"
 }
-
+```
