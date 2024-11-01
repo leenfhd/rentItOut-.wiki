@@ -69,7 +69,7 @@
     <li><strong>Columns</strong>: <code>logistics_id</code>, <code>rental_id</code>, <code>pickup_method</code>, <code>delivery_address</code>, <code>status</code>, <code>created_at</code></li>
     <li><strong>Notes</strong>: <code>pickup_method</code> can be 'in_person' or 'delivery'. <code>status</code> indicates the current logistics status (e.g., 'pending', 'in_transit', 'delivered', 'returned').</li>
 </ul>
-https://github.com/leenfhd/rentItOut-/blob/Raghad/RentItOut.drawio.png
+
 <h2>UML Diagram</h2>
 <p>The UML diagram below explains how the database was structured and illustrates the relationships between tables.</p>
 
