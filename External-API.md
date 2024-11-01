@@ -1,35 +1,79 @@
+<h2>External API Documentation</h2>
 
-## External API Documentation
+<h3>Device Location API</h3>
 
-### API Name
-**Device Location API**
+<h4>Purpose</h4>
+<p>This API retrieves the geographic location of a device based on its IP address, providing key information such as city, region, country, coordinates, and timezone.</p>
 
-### Purpose
-This API is used to retrieve the geographic location of a device based on its IP address.
+<h4>Endpoint</h4>
+<pre><code>https://ipinfo.io/json</code></pre>
 
-### Endpoint
-```
-https://ipinfo.io/json
-```
+<h4>Authentication</h4>
+<p>An API key is required to access this API.</p>
+<ul>
+  <li><strong>Header</strong>: Add the API key in the <code>Authorization</code> header or as a URL parameter (depending on the specific requirements of the API).</li>
+</ul>
 
-### Authentication
-An API key is required to access the location data.
+<h4>Request Format</h4>
+<p>The API is accessed via a <code>GET</code> request:</p>
+<pre><code>GET https://ipinfo.io/json?token=YOUR_API_KEY</code></pre>
+<p>Replace <code>YOUR_API_KEY</code> with your actual API key.</p>
 
-- **Header**: Add the API key in the `Authorization` header or as a URL parameter (depending on the specific requirements of the API).
+<h4>Response</h4>
+<p>The response is a JSON object with location details, including:</p>
+<ul>
+  <li><code>ip</code>: The IP address of the device.</li>
+  <li><code>city</code>: The city where the device is located.</li>
+  <li><code>region</code>: The region or state.</li>
+  <li><code>country</code>: The country code (e.g., "US").</li>
+  <li><code>loc</code>: The latitude and longitude coordinates.</li>
+  <li><code>timezone</code>: The time zone of the device's location.</li>
+</ul>
 
-### Request Format
-The API is accessed via a `GET` request:
+<hr>
 
-```http
-GET https://ipinfo.io/json?token=YOUR_API_KEY
-```
+<h3>Stripe API</h3>
 
-Replace `YOUR_API_KEY` with your actual API key.
+<h4>Purpose</h4>
+<p>The Stripe API enables payment processing on the platform, including customer management, subscriptions, and other financial transactions.</p>
 
-### Response
-The API returns a JSON object containing information such as the IP address, city, region, country, location coordinates, and timezone.
+<h4>Endpoint</h4>
+<pre><code>https://api.stripe.com</code></pre>
 
+<h4>Authentication</h4>
+<p>Stripe requires a Secret API Key for authentication. This key should be included in the <code>Authorization</code> header for secure server-to-server requests.</p>
+<ul>
+  <li><strong>Header</strong>: Pass the API key in the <code>Authorization</code> header using the <code>Bearer</code> token format.</li>
+</ul>
+<p>Example:</p>
+<pre><code>Authorization: Bearer YOUR_SECRET_API_KEY</code></pre>
 
+<h4>Request Format</h4>
+<p>Stripe API uses a RESTful architecture, typically accessed via <code>POST</code> requests for creating payments or customers, and <code>GET</code> requests for retrieving information.</p>
 
+<h4>Example Requests</h4>
 
+<ol>
+  <li><strong>Creating a Payment Intent</strong><br>
+    <p>Endpoint: <code>https://api.stripe.com/v1/payment_intents</code></p>
+    <pre><code>POST https://api.stripe.com/v1/payment_intents
+Content-Type: application/x-www-form-urlencoded
+Authorization: Bearer YOUR_SECRET_API_KEY</code></pre>
+  </li>
 
+  <li><strong>Retrieving a Customer</strong><br>
+    <p>Endpoint: <code>https://api.stripe.com/v1/customers/{CUSTOMER_ID}</code></p>
+    <pre><code>GET https://api.stripe.com/v1/customers/{CUSTOMER_ID}
+Authorization: Bearer YOUR_SECRET_API_KEY</code></pre>
+  </li>
+</ol>
+
+<h4>Response</h4>
+<p>Stripe API responses are returned in JSON format, with details depending on the specific endpoint used. Common fields include:</p>
+<ul>
+  <li><code>id</code>: Unique identifier for the Stripe object (e.g., customer, payment).</li>
+  <li><code>status</code>: Status of the request (e.g., <code>succeeded</code> for a completed payment).</li>
+  <li><code>amount</code>: Payment amount in cents or the smallest currency unit.</li>
+  <li><code>currency</code>: The currency used in the transaction (e.g., <code>usd</code>).</li>
+  <li><code>customer</code>: Customer ID associated with a transaction or payment method.</li>
+</ul>
