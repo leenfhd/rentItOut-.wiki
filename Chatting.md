@@ -1,13 +1,13 @@
 <h2>Review Module Documentation</h2>
 
 <h3>Overview</h3>
-<p>The review module manages user and rental reviews, allowing users to add, view, edit, and delete reviews. This module also includes functionality for searching reviews, checking and sending coupons to users, and updating user ratings based on reviews.</p>
+<p>The review module manages user and rental reviews, allowing renters to add, view, edit, and delete reviews. This module also includes functionality for searching reviews, checking and sending coupons to users, and updating user ratings based on reviews.</p>
 
 <hr>
 
 <h3>Function: <code>addUserReview</code></h3>
 <h4>Purpose</h4>
-<p>This function allows a user to add a new review for another user.</p>
+<p>This function allows a renter to add a new review for another user who rented an item from him.</p>
 
 <h4>Endpoint</h4>
 <p><strong>POST</strong> <code>/newUserReview</code></p>
@@ -123,7 +123,7 @@
 
 <h3>Function: <code>checkAndSendCoupon</code></h3>
 <h4>Purpose</h4>
-<p>Checks the eligibility of a user for a coupon and sends it if eligible.</p>
+<p>Checks the eligibility of a user for a coupon and sends it via chatting if eligible.</p>
 
 <h4>Endpoint</h4>
 <p><strong>GET</strong> <code>/send-coupon/:user_id</code></p>
