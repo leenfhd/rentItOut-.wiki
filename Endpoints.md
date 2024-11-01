@@ -207,3 +207,173 @@ The User section of the RentItOut API offers endpoints for user account manageme
 
 This comprehensive set of endpoints provides full control over user management within RentItOut, ensuring a secure and flexible user experience.
 
+# Insurance Section
+
+## Overview
+The Insurance section of the RentItOut API provides endpoints to manage insurance records, including creating new insurance policies, searching for policies, updating existing policies, and removing them. These endpoints ensure proper handling and organization of insurance-related data, with security measures to restrict access to authorized users.
+
+---
+
+## Middleware
+
+- **Login Confirmation**
+  - Before accessing any of the Insurance endpoints, the user must be logged in. The `authController.loginConfirmation` middleware ensures the user is authenticated.
+
+- **Authorization Check**
+  - Access to the Insurance endpoints is restricted to users with the role of "owner." The `authController.allow` middleware enforces this by validating the user’s role.
+
+---
+
+## Endpoints
+
+### Insurance Management
+
+- **Add New Insurance**
+
+  **POST** `http://localhost:8080/rentItOut/insurance/`
+  - **Description**: Inserts a new insurance policy. Only accessible by logged-in owners.
+  - **Request**:
+    ```json
+    {
+       "rental_id": 1,
+       "user_id": 9,
+       "description":"partial insurance by x company for y item",
+       "status":"pending"
+    }
+    ```
+  - **Response**:
+    ```json
+    {
+      "message": "Insurance policy added successfully."
+   
+    }
+    ```
+
+- **Search Insurance Policies**
+
+  **GET** `http://localhost:8080/rentItOut/insurance/search`
+  - **Description**: Searches for insurance policies based on specific criteria. Accessible only to logged-in owners.
+
+  - **Example**:
+    ```
+    GET http://localhost:8080/rentItOut/insurance/search?status="pending"
+    ```
+  - **Response**:
+    ```json
+    [
+      {
+       "rental_id": 1,
+      "user_id": 9,
+      "description":"partial insurance by x company for y item",
+      "status":"pending"
+      }
+    ]
+    ```
+
+- **Update Insurance Policy**
+
+  **PATCH** `http://localhost:8080/rentItOut/insurance/:id`
+  - **Description**: Updates an existing insurance policy. Only accessible by logged-in owners.
+  - **Request**:
+    ```json
+    {
+      "rental_id": 12000,
+      "status": "rejected"
+    }
+    ```
+  - **Response**:
+    ```json
+    {
+      "message": "Insurance policy updated successfully."
+    }
+    ```
+
+- **Delete Insurance Policy**
+
+  **DELETE** `http://localhost:8080/rentItOut/insurance/:id`
+  - **Description**: Deletes an insurance policy by ID. Only accessible by logged-in owners.
+  - **Response**:
+    ```json
+    {
+      "message": "Insurance policy deleted successfully."
+    }
+    ```
+
+---
+
+This documentation covers the functionality of the Insurance endpoints within the RentItOut API, ensuring proper authentication and authorization checks for secure data management.
+
+
+### Delivery Management
+
+- **Add New Delivery**
+
+  **POST** `http://localhost:8080/rentItOut/delivery/`
+  - **Request**:
+    ```json
+    {
+     
+    "rental_id": 1,
+    "user_id": 3,
+    "delivery_type": "Delivery",
+    "pickup_address": "Nablus, West Bank, PS",
+    "delivery_address": "Nablus, West Bank, PS",
+    "status": "Pending"
+    }
+    ```
+  - **Response**:
+    ```json
+    {
+      "message": "Delivery added successfully.",
+    }
+    ```
+
+- **Search Deliveries**
+
+  **GET** `http://localhost:8080/rentItOut/delivery/search`
+  
+  - **Example**:
+    ```
+    GET http://localhost:8080/rentItOut/delivery/search?status=Pending
+    ```
+  - **Response**:
+    ```json
+    [
+     { 
+    "rental_id": 1,
+    "user_id": 3,
+    "delivery_type": "Delivery",
+    "pickup_address": "Nablus, West Bank, PS",
+    "delivery_address": "Nablus, West Bank, PS",
+    "status": "Pending"
+
+      }
+    ]
+    ```
+
+- **Update Delivery**
+
+  **PATCH** `http://localhost:8080/rentItOut/delivery/:id`
+  - **Request**:
+    ```json
+    {
+      "status": "Delivered"
+    }
+    ```
+  - **Response**:
+    ```json
+    {
+      "message": "Delivery status updated successfully."
+    }
+    ```
+
+- **Delete Delivery**
+
+  **DELETE** `http://localhost:8080/rentItOut/delivery/:id`
+  - **Response**:
+    ```json
+    {
+      "message": "Delivery deleted successfully."
+    }
+    ```
+
