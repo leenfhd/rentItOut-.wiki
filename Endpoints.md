@@ -68,7 +68,7 @@ The User section of the RentItOut API offers endpoints for user account manageme
 
 - **Reset Password**
 
-  **POST** `http://localhost:8080/rentItOut/users/resetpassword`
+  **POST** `http://localhost:8080/rentItOut/users/resetpassword/:token`
   - **Request**:
     ```json
     {
@@ -93,7 +93,8 @@ The User section of the RentItOut API offers endpoints for user account manageme
     {
       "userId": "123456",
       "username": "existinguser",
-      "email": "existinguser@example.com"
+      "email": "existinguser@example.com",
+
     }
     ```
 
