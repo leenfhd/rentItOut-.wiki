@@ -826,7 +826,7 @@ If the user is an owner, all rentals that he is the owner on them and match the 
     "rentalId": 18
     }
     ```
-Followed by sending a notification to the owner that he has a new pending request.
+- Followed by sending a notification to the owner that he has a new pending request.
 ---
 ### Accept Or Deny renting request (Owner)
 - **Description**: The owner accept or deny renting request sent by a renter for specific item the current owner has.
@@ -847,7 +847,60 @@ Followed by sending a notification to the owner that he has a new pending reques
     "newStatus": "ongoing"
     }
     ```
-Followed by sending a notification to the renter that his request approved.
+- Followed by sending a notification to the renter that his request approved.
+---
+### Get Owner Late Rentals (Their renting time ends but doesn't retrieved yet). 
+- **Description**: The owner gets all the rentals that their time passed and the items doesn't retrieved yet, to add fees.
+- **Method**: `GET`
+- **Endpoint**: `/rentItOut/rentals/LateRentals`
+- **Response**:
+    ```json
+    "message": "Late rentals retrieved successfully for the owner",
+    "rentals": [
+        {
+            "rental_id": 8,
+            "item_id": 2,
+            "renter_id": 2,
+            "owner_id": 3,
+            "start_date": "2024-10-08",
+            "end_date": "2024-10-17",
+            "late_fee": "00.00",
+            "status": "ongoing",
+            "total_price": "18.00",
+            "created_at": "2024-11-02"
+        }
+    ]
+        }
+    ```
+---
+### Add fees for late rentals
+- **Description**: The owner add fees on late rentals, specify daily fee, and the new day to return the item.
+- **Method**: `PUT`
+- **Endpoint**: `/rentItOut/rentals/Fees`
+- **Request**:
+    ```json
+  {
+  "rental_id": 20,
+  "returnDate": "2025-1-7",
+  "lateFeePerDay": 5
+  }
+    ```
+- **Response**:
+    ```json
+    {
+    "message": "Late fees updated successfully",
+    "rental_id": 20,
+    "lateFees": {
+        "lateDays": 48,
+        "totalLateFee": 240
+    },
+    "updatedRental": {
+        "end_date": "2025-1-7",
+        "late_fee": 240,
+        "owner_id": 3
+    }
+    }
+    ```
 ---
 ### Update a Rental by ID
 - **Description**: Updates an existing rental's details.
