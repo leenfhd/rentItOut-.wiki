@@ -720,4 +720,161 @@ The Coupon section of the RentItOut API provides endpoints to manage promotional
     ```
 
 ---
+# Rental Section
+
+## Overview
+The Renatl section of the RentItOut API provides endpoints to manage the renting process between both, owner and renter. In addition of specific APIs for Admin to keep tracking with rentals updates.
+---
+## Note
+The id for the registered user is taken by decoding the token provided, then used to get needed data, and relate the request to the registered user.
+
+## Endpoints
+
+### Send request to rent specific item.
+- **Description**: Creates a new rental with pending status.
+- **Method**: `POST`
+- **Endpoint**: `/rentItOut/rentals/`
+- **Request**:
+    ```json
+    {
+  "item_id": 3,
+  "start_date": "2025-1-1",
+  "end_date": "2025-1-5",
+  "code":"c30"
+}
+
+    ```
+- **Response**:
+    ```json
+    {
+    "message": "Your request to rent this item sent successfully to its owner,please 
+        wait for his approve",
+    "rentalId": 18
+}
+    ```
+
+---
+
+### Search on rentals by specific criteria 
+- **Description**: Retrieves all rentals related to this user and match the criteria he entered.
+If the user is an owner, all rentals that he is the owner on them and match the criteria retrieved and as this for all situations.
+- **Method**: `GET`
+- **Endpoint**: `/rentItOut/rentals/`
+- **Example** : ` GET /rentItOut/rentals/?item_id=1`
+- **Response**:
+    ```json
+    "message": "Rentals retrieved successfully",
+    "rentals": [
+        {
+            "rental_id": 17,
+            "item_id": 1,
+            "renter_id": 1,
+            "owner_id": 101,
+            "start_date": "2024-12-31",
+            "end_date": "2025-01-04",
+            "late_fee": "0.00",
+            "status": "pending",
+            "total_price": "44.77",
+            "created_at": "2024-11-02T22:36:43.000Z"
+        },
+        {
+            "rental_id": 18,
+            "item_id": 1,
+            "renter_id": 1,
+            "owner_id": 101,
+            "start_date": "2024-12-31",
+            "end_date": "2025-01-04",
+            "late_fee": "0.00",
+            "status": "pending",
+            "total_price": "44.77",
+            "created_at": "2024-11-02T22:37:58.000Z"
+        }
+    ]
+}
+    ```
+---
+
+### Get all rentals on the system by the admin
+- **Description**: Retrieves all rentals on the system, after check that the role of current user is admin.
+- **Method**: `GET`
+- **Endpoint**: `/rentItOut/AllRentals/`
+- **Response**:
+    ```json
+    "message": "Rentals retrieved successfully",
+    "rentals": [
+        {
+            "rental_id": 7,
+            "item_id": 1,
+            "renter_id": 2,
+            "owner_id": 101,
+            "start_date": "2024-10-31",
+            "end_date": "2024-11-04",
+            "late_fee": "0.00",
+            "status": "pending",
+            "total_price": "63.96",
+            "created_at": "2024-10-28T12:36:51.000Z"
+        },
+        {
+            "rental_id": 8,
+            "item_id": 2,
+            "renter_id": 2,
+            "owner_id": 3,
+            "start_date": "2024-11-08",
+            "end_date": "2024-11-17",
+            "late_fee": "45.00",
+            "status": "ongoing",
+            "total_price": "18.00",
+            "created_at": "2024-10-28T14:36:34.000Z"
+        },.....
+    ```
+
+---
+
+### Update a Rental by ID
+- **Description**: Updates an existing rental's details.
+- **Method**: `PUT`
+- **Endpoint**: `/rentItOut/rentals/:id`
+- **Path Parameter**:
+  - `id`: The unique identifier of the rental.
+- **Example**: `/rentItOut/rentals/11`
+- **Request**:
+It accepts one or more fields to update
+    ```json
+  {
+    "status":"ongoing"
+  }
+    ```
+- **Response**:
+    ```json
+    {
+    "message": "Rental updated successfully",
+    "updatedRental": {
+        "rental_id": 11,
+        "item_id": 2,
+        "renter_id": 2,
+        "owner_id": 3,
+        "start_date": "2024-10-19",
+        "end_date": "2024-11-07",
+        "late_fee": "45.00",
+        "status": "ongoing",
+        "total_price": "20.00",
+        "created_at": "2024-11-02T23:02:10.000Z"
+    }
+}
+    ```
+---
+
+### Delete a Rental by ID
+- **Description**: Deletes a specific rental from the system.
+- **Method**: `DELETE`
+- **Endpoint**: `/rentItOut/rentals/:id`
+- **Path Parameter**:
+  - `id`: The unique identifier of the rental.
+- **Response**:
+    ```json
+    {
+    "message": "Rental deleted successfully"
+    }
+    ```
+---
 
