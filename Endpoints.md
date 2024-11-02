@@ -730,30 +730,6 @@ The id for the registered user is taken by decoding the token provided, then use
 
 ## Endpoints
 
-### Send request to rent specific item.
-- **Description**: Creates a new rental with pending status.
-- **Method**: `POST`
-- **Endpoint**: `/rentItOut/rentals/`
-- **Request**:
-    ```json
-    {
-  "item_id": 3,
-  "start_date": "2025-1-1",
-  "end_date": "2025-1-5",
-  "code":"c30"
-    }
-
-    ```
-- **Response**:
-    ```json
-    {
-    "message": "Your request to rent this item sent successfully to its owner,please wait for his approve",
-    "rentalId": 18
-    }
-    ```
-
----
-
 ### Search on rentals by specific criteria 
 - **Description**: Retrieves all rentals related to this user and match the criteria he entered.
 If the user is an owner, all rentals that he is the owner on them and match the criteria retrieved and as this for all situations.
@@ -789,7 +765,7 @@ If the user is an owner, all rentals that he is the owner on them and match the 
             "created_at": "2024-11-02T22:37:58.000Z"
         }
     ]
-    }
+        }
     ```
 ---
 
@@ -829,7 +805,50 @@ If the user is an owner, all rentals that he is the owner on them and match the 
 
 
 ---
+### Send request to rent specific item.
+- **Description**: Creates a new rental with pending status.
+- **Method**: `POST`
+- **Endpoint**: `/rentItOut/rentals/`
+- **Request**:
+    ```json
+    {
+  "item_id": 3,
+  "start_date": "2025-1-1",
+  "end_date": "2025-1-5",
+  "code":"c30"
+    }
 
+    ```
+- **Response**:
+    ```json
+    {
+    "message": "Your request to rent this item sent successfully to its owner, please wait for his approve",
+    "rentalId": 18
+    }
+    ```
+Followed by sending a notification to the owner that he has a new pending request.
+---
+### Accept Or Deny renting request (Owner)
+- **Description**: The owner accept or deny renting request sent by a renter for specific item the current owner has.
+- **Method**: `POST`
+- **Endpoint**: `/rentItOut/rentals/decision`
+- **Request**:
+    ```json
+{
+  "rental_id": 20, 
+  "action": "accept"
+}
+    ```
+- **Response**:
+    ```json
+    {
+    "message": "Rental accepted successfully.",
+    "rental_id": 20,
+    "newStatus": "ongoing"
+    }
+    ```
+Followed by sending a notification to the renter that his request approved.
+---
 ### Update a Rental by ID
 - **Description**: Updates an existing rental's details.
 - **Method**: `PUT`
@@ -863,7 +882,6 @@ It accepts one or more fields to update
     }
     ```
 ---
-
 ### Delete a Rental by ID
 - **Description**: Deletes a specific rental from the system.
 - **Method**: `DELETE`
