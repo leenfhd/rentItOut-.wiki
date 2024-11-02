@@ -790,7 +790,7 @@ If the user is an owner, all rentals that he is the owner on them and match the 
             "created_at": "2024-11-02T22:37:58.000Z"
         }
     ]
-}
+    }
     ```
 ---
 
@@ -825,8 +825,9 @@ If the user is an owner, all rentals that he is the owner on them and match the 
             "status": "ongoing",
             "total_price": "18.00",
             "created_at": "2024-10-28T14:36:34.000Z"
-        },.....
+        }
     ```
+
 
 ---
 
@@ -860,7 +861,7 @@ It accepts one or more fields to update
         "total_price": "20.00",
         "created_at": "2024-11-02T23:02:10.000Z"
     }
-}
+    }
     ```
 ---
 
