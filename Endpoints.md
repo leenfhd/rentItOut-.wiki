@@ -741,16 +741,15 @@ The id for the registered user is taken by decoding the token provided, then use
   "start_date": "2025-1-1",
   "end_date": "2025-1-5",
   "code":"c30"
-}
+    }
 
     ```
 - **Response**:
     ```json
     {
-    "message": "Your request to rent this item sent successfully to its owner,please 
-        wait for his approve",
+    "message": "Your request to rent this item sent successfully to its owner,please wait for his approve",
     "rentalId": 18
-}
+    }
     ```
 
 ---
