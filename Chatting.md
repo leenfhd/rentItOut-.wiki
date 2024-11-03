@@ -174,12 +174,12 @@ cd frontend/lib</code></pre>
 
 <h2>Screenshots</h2>
 <p><em>screenshots of the home screen, chat screen, and user details.</em></p>
-<h1> Home Screen </h1>
-<img src="https://github.com/leenfhd/rentItOut-/blob/main/UserList.png" alt="Home Screen" height="800" width="400">
-<h1> user details </h1>
-<img src="https://github.com/leenfhd/rentItOut-/blob/main/Info.png" alt="user details" height="800" width="400">
-<h1> Chat Screen </h1>
-<img src="https://github.com/leenfhd/rentItOut-/blob/main/ChatScreen.png" alt="Chat Screen " height="800" width="400">
+<h4> Home Screen </h4>
+<img src="https://github.com/leenfhd/rentItOut-/blob/main/UserList.png" alt="Home Screen" height="500" width="400">
+<h4> user details </h4>
+<img src="https://github.com/leenfhd/rentItOut-/blob/main/Info.png" alt="user details" height="500" width="400">
+<h4> Chat Screen </h4>
+<img src="https://github.com/leenfhd/rentItOut-/blob/main/ChatScreen.png" alt="Chat Screen " height="500" width="400">
 <h2>Future Enhancements</h2>
 <ul>
     <li><strong>Real-time Updates</strong>: Integrate WebSocket for live message updates.</li>
