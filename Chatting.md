@@ -101,6 +101,23 @@
 
 <hr>
 
+<h3>Example Request for <code>saveMsg</code></h3>
+<pre>
+POST /api/newMessage
+Content-Type: application/json
+
+{
+  "sender_id": 3,
+  "receiver_id":1,
+  "rental_id": 11,
+  "messageType": "text",
+  "content": "Hello, how are you?"
+}
+</pre>
+
+
+<hr>
+
 <h1>📱 Flutter Chat App</h1>
 
 <h2>Overview</h2>
@@ -201,18 +218,4 @@ cd frontend/lib</code></pre>
 </ul>
 
 
-<hr>
 
-<h3>Example Request for <code>saveMsg</code></h3>
-<pre>
-POST /api/newMessage
-Content-Type: application/json
-
-{
-  "sender_id": 3,
-  "receiver_id":1,
-  "rental_id": 11,
-  "messageType": "text",
-  "content": "Hello, how are you?"
-}
-</pre>
