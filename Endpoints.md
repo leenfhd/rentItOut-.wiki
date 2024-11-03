@@ -934,8 +934,93 @@ It accepts one or more fields to update
     }
     ```
 ---
+# Notifications Section
 
+## Overview
+The notifications section of the RentItOut API provides endpoints to make the renting process between renter and receiver easier and more user friendly, but notify each part for new requests and responses.
 
+---
+## Note
+The id for the registered user is taken by decoding the token provided, then used to get needed data, and relate the request to the registered user.
+
+## Endpoints
+
+### Create a custom notification
+By default, the notifications sent automatically based on new events, but the admin can create custom notifications sent to renters and owners as needed.
+- **Description**: Create a custom notification with a custom message.
+- **Method**: `POST`
+- **Endpoint**: `/rentItOut/notifications/`
+- **Request**:
+    ```json
+  {
+    "user_id":2,
+    "message":"You are doing so well",
+    "status": "unread"
+  }
+    ```
+- **Response**:
+    ```json
+   {
+    "message": "Notification registered successfully",
+    "notificationlId": 17
+   }
+    
+    ```
+---
+### Show user's notifications
+- **Description**: Get all notifications for the registered user.
+- **Method**: `GET`
+- **Endpoint**: `/rentItOut/notifications/`
+- **Response**:
+    ```json
+   {
+    "message": "Notifications retrieved successfully",
+    "Notification": [
+        {
+            "notification_id": 14,
+            "message": "admin qadi  requested to rent the item \"roller\" from 2025-1-1 to 2025-1-5",
+            "status": "unread",
+        },
+        {
+            "notification_id": 16,
+            "message": "Your request to rent item 5 has been accepted",
+            "status": "unread",
+        }
+        ]
+    }
+    
+    ```
+---
+### Mark a notification as read
+- **Description**: To let the user know what notification read, he can change the notification status from unread to read
+- **Method**: `PUT`
+- **Endpoint**: `/rentItOut/notifications/markAsRead/:id`
+- **Example**: `PUT .../rentItOut/notifications/markAsRead/14`
+- **Response**:
+    ```json
+   {
+    "message": "Notification status updated successfully",
+    "updatedNotification": {
+        "notification_id": 14,
+        "user_id": 1,
+        "message": "admin qadi  requested to rent the item \"roller\" from 2025-1-1 to 2025-1-5",
+        "status": "read",
+    }
+   }
+    ```
+---
+### Delete notification by ID
+- **Description**: Having a lot of notifications may leads to confusion, so the user can delete from his notifications.
+- **Method**: `DELETE`
+- **Endpoint**: `/rentItOut/notifications/:id`
+- **Example**: `PUT .../rentItOut/notifications/markAsRead/14`
+- **Response**:
+    ```json
+   {
+    "message": "Notification deleted successfully"
+   }
+    ```
+---
 
 
 ## Review Endpoints
