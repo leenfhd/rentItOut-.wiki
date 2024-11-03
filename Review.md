@@ -157,7 +157,7 @@
 
 <h3>Example Request for <code>/review/user</code></h3>
 <pre>
-POST /newUserReview
+POST /review/user
 Content-Type: application/json
 
 {
