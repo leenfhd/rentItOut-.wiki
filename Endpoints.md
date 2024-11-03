@@ -949,3 +949,226 @@ It accepts one or more fields to update
     ```
 ---
 
+
+
+
+## Review Endpoints
+
+### 1. Add User Review
+- **Endpoint:** `POST /review/newUserReview`
+- **Description:** Adds a review for a user .
+- **Request Body:**
+    ```json
+    {
+        "reviewer_id": 1,
+        "reviewer_user_id": 2,
+        "rating": 4.5,
+        "comment": "this person is reliable "
+    }
+    ```
+- **Responses:**
+    - **201 Created**
+        ```json
+        {
+            "message": "Review added successfully",
+            "reviewId": "11"
+        }
+        ```
+    - **400 Bad Request**
+        ```json
+        {
+            "errors": [
+                {
+                    "msg": "Error message"
+                }
+            ]
+        }
+        ```
+    - **500 Internal Server Error**
+        ```json
+        {
+            "error": "You cannot review this rental because you are not the renter or have not rented from this owner"
+        }
+        ```
+
+
+### 2. Add Rental Review
+- **Endpoint:** `POST /review/newRentalReview`
+- **Description:** Adds a review for a rental.
+- **Request Body:**
+    ```json
+    {
+        "rental_id": 12,
+        "reviewer_id":1,
+        "rating": 3.4,
+        "comment": "its very nice "
+    }
+    ```
+- **Responses:**
+    - **201 Created**
+        ```json
+        {
+            "message": "Rental review added successfully",
+            "reviewId": 12
+        }
+        ```
+    - **400 Bad Request**
+        ```json
+        {
+            "error": "Missing required fields"
+        }
+        ```
+    - **403 Forbidden**
+        ```json
+        {
+            "error": "You cannot review this rental because you have not rented it."
+        }
+        ```
+    - **500 Internal Server Error**
+        ```json
+        {
+            "error": "Internal Server Error"
+        }
+        ```
+
+
+### 3. View Rental Reviews
+- **Endpoint:** `GET /reviews/RentalReview/:rental_id`
+- **Description:** Retrieves all reviews for a specific rental.
+- **URL Parameters:** `rental_id`: ID of the rental.
+- **Responses:**
+    - **200 OK**
+        ```json
+        [
+            {
+                
+        "review_id": 6,
+        "rental_id": 11,
+        "reviewer_id": 3,
+        "reviewer_user_id": 3,
+        "rating": "4.5",
+        "comment": "this rental quality is very good ",
+        "created_at": "2024-10-12T17:58:54.000Z"
+            }
+        ]
+        ```
+    - **404 Not Found**
+        ```json
+        {
+            "error": "No reviews found for this rental"
+        }
+        ```
+    - **500 Internal Server Error**
+        ```json
+        {
+            "error": "Internal Server Error"
+        }
+        ```
+
+
+### 4. View User Reviews
+- **Endpoint:** `GET /review/UserReviews/:userid`
+- **Description:** Retrieves all reviews written by a specific user.
+- **URL Parameters:** `userid`: ID of the user.
+- **Responses:**
+    - **200 OK**
+        ```json
+        [
+            {
+              review_id": 9,
+        "rental_id": null,
+        "reviewer_id": 1,
+        "reviewer_user_id": 2,
+        "rating": "4.5",
+        "comment": "this person is reliable ",
+        "created_at": "2024-11-01T12:29:50.000Z"
+            }
+        ]
+        ```
+    - **404 Not Found**
+        ```json
+        {
+            "error": "No reviews found for the specified user"
+        }
+        ```
+    - **500 Internal Server Error**
+        ```json
+        {
+            "error": "Internal Server Error"
+        }
+        ```
+
+### 5. Edit Review
+- **Endpoint:** `PUT /review/Info/:review_id/:reviewer_id`
+- **Description:** Edits an existing review.
+- **URL Parameters:**
+    - `review_id`: ID of the review to edit.
+    - `reviewer_id`: ID of the reviewer.
+- **Request Body:**
+    ```json
+    {
+       "rating": 4,
+  "comment": "Updated 2 comment."
+    }
+    ```
+- **Responses:**
+    - **200 OK**
+        ```json
+        {
+            "message": "Review updated successfully"
+        }
+        ```
+    - **403 Forbidden**
+        ```json
+        {
+            "error": "You are not authorized to edit this review."
+        }
+        ```
+    - **400 Bad Request**
+        ```json
+        {
+            "error": "Error message"
+        }
+        ```
+    - **500 Internal Server Error**
+        ```json
+        {
+            "error": "Internal Server Error"
+        }
+        ```
+### 6. Delete Review
+- **Endpoint:** `DELETE /review/Review/:review_id`
+- **Description:** Deletes a review.
+- **URL Parameters:**
+    - `review_id`: ID of the review to delete.
+- **Request Body:**
+    ```json
+    {
+         "reviewer_id":3
+    }
+    ```
+- **Responses:**
+    - **200 OK**
+        ```json
+        {
+            "message": "Review deleted successfully"
+        }
+        ```
+    - **403 Forbidden**
+        ```json
+        {
+            "error": "You are not authorized to delete this review."
+        }
+        ```
+    - **400 Bad Request**
+        ```json
+        {
+            "error": "Review not found"
+        }
+        ```
+    - **500 Internal Server Error**
+        ```json
+        {
+            "error": "Internal Server Error"
+        }
+        ```
