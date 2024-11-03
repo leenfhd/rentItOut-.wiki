@@ -10,7 +10,7 @@
 <p>This function retrieves details about the user associated with a specific rental item. This can be helpful to identify the renter and the item they are interested in.</p>
 
 <h4>Endpoint</h4>
-<p><strong>POST</strong> <code>/api/UserOFItem/:id</code></p>
+<p><strong>POST</strong> <code>/message/user/:itemId</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -26,7 +26,7 @@
 <p>Saves a new message between two users.</p>
 
 <h4>Endpoint</h4>
-<p><strong>POST</strong> <code>/api/newMessage</code></p>
+<p><strong>POST</strong> <code>/message/newMessage</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -42,7 +42,7 @@
 <p>Fetches information about all users for listing or selection purposes.</p>
 
 <h4>Endpoint</h4>
-<p><strong>GET</strong> <code>/api/AllUser</code></p>
+<p><strong>GET</strong> <code>/message/AllUser</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -57,7 +57,7 @@
 <p>Retrieves details of a specific user who is currently engaged in a chat.</p>
 
 <h4>Endpoint</h4>
-<p><strong>GET</strong> <code>/api/userDetailsChat/:userId</code></p>
+<p><strong>GET</strong> <code>/message/userDetails/:userId</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -73,7 +73,7 @@
 <p>Fetches the history of messages between a sender and recipient, regardless of the order.</p>
 
 <h4>Endpoint</h4>
-<p><strong>GET</strong> <code>/api/messages/:senderId/:recepientId</code></p>
+<p><strong>GET</strong> <code>/message/:senderId/:recepientId</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -89,11 +89,11 @@
 <p>Deletes a specific message based on <code>message_id</code>.</p>
 
 <h4>Endpoint</h4>
-<p><strong>DELETE</strong> <code>/api/Messages</code></p>
+<p><strong>DELETE</strong> <code>/message/:message_id</code></p>
 
 <h4>Workflow</h4>
 <ol>
-  <li><strong>Extract Message ID</strong>: Retrieves the <code>message_id</code> from the request body.</li>
+  <li><strong>Extract Message ID</strong>: Retrieves the <code>message_id</code> from the URL.</li>
   <li><strong>Authorization Check</strong>: Ensures that only the sender or an admin has the right to delete the message.</li>
   <li><strong>Delete Message</strong>: Removes the message from the database if authorized.</li>
   <li><strong>Response</strong>: Returns a success message if deleted or an error if the deletion fails.</li>
@@ -103,7 +103,7 @@
 
 <h3>Example Request for <code>saveMsg</code></h3>
 <pre>
-POST /api/newMessage
+POST /message/newMessage
 Content-Type: application/json
 
 {
