@@ -173,28 +173,26 @@ cd frontend/lib</code></pre>
 </ul>
 
 <h2>Screenshots</h2>
-<p><em>screenshots of the home screen, chat screen, and user details.</em></p>
+<p><em>screenshots of the home screen, user details, and chat screen.</em></p>
 
 
 <table>
   <tr>
     <td>
-      <h4> Home Screen </h4>
-      <img src="https://github.com/leenfhd/rentItOut-/blob/main/UserList.png" alt="Home Screen" height="500" width="300">
-
+      <h4>Home Screen</h4>
+      <img src="https://github.com/leenfhd/rentItOut-/raw/main/UserList.png" alt="Home Screen" height="500" width="300">
     </td>
     <td>
-      <h4> user details </h4>
-      <img src="https://github.com/leenfhd/rentItOut-/blob/main/Info.png" alt="user details" height="500" width="300">
-
+      <h4>User Details</h4>
+      <img src="https://github.com/leenfhd/rentItOut-/raw/main/Info.png" alt="User Details" height="500" width="300">
     </td>
     <td>
-    <h4> Chat Screen </h4>
-    <img src="https://github.com/leenfhd/rentItOut-/blob/main/ChatScreen.png" alt="Chat Screen " height="500" width="300">
-
+      <h4>Chat Screen</h4>
+      <img src="https://github.com/leenfhd/rentItOut-/raw/main/ChatScreen.png" alt="Chat Screen" height="500" width="300">
     </td>
   </tr>
 </table>
+
 
 
 <h2>Future Enhancements</h2>
