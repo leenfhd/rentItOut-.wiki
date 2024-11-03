@@ -10,7 +10,7 @@
 <p>This function allows a renter to add a new review for another user who rented an item from him.</p>
 
 <h4>Endpoint</h4>
-<p><strong>POST</strong> <code>/newUserReview</code></p>
+<p><strong>POST</strong> <code>/user</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -27,7 +27,7 @@
 <p>This function allows users to add reviews specifically for rentals.</p>
 
 <h4>Endpoint</h4>
-<p><strong>POST</strong> <code>/newRentalReview</code></p>
+<p><strong>POST</strong> <code>/rental</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -44,7 +44,7 @@
 <p>Fetches all reviews related to a specific rental by <code>rental_id</code>.</p>
 
 <h4>Endpoint</h4>
-<p><strong>GET</strong> <code>/RentalReview/:rental_id</code></p>
+<p><strong>GET</strong> <code>/review/Rental/:rental_id</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -60,7 +60,7 @@
 <p>Retrieves all reviews for a particular user by <code>Userid</code>.</p>
 
 <h4>Endpoint</h4>
-<p><strong>GET</strong> <code>/UserReviews/:Userid</code></p>
+<p><strong>GET</strong> <code>/review/User/:Userid</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -76,7 +76,7 @@
 <p>Enables a user to edit an existing review that they authored.</p>
 
 <h4>Endpoint</h4>
-<p><strong>PUT</strong> <code>/Info/:review_id/:reviewer_id</code></p>
+<p><strong>PUT</strong> <code>review/:review_id/:reviewer_id</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -93,7 +93,7 @@
 <p>Allows users to delete a review they have authored by providing the <code>review_id</code>.</p>
 
 <h4>Endpoint</h4>
-<p><strong>DELETE</strong> <code>/Review/:review_id</code></p>
+<p><strong>DELETE</strong> <code>/review/:review_id</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -110,7 +110,7 @@
 <p>Searches for reviews based on a keyword.</p>
 
 <h4>Endpoint</h4>
-<p><strong>GET</strong> <code>/data/:name</code></p>
+<p><strong>GET</strong> <code>/review/data/:name</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -126,7 +126,7 @@
 <p>Checks the eligibility of a user for a coupon and sends it via chatting if eligible.</p>
 
 <h4>Endpoint</h4>
-<p><strong>GET</strong> <code>/send-coupon/:user_id</code></p>
+<p><strong>GET</strong> <code>/review/send-coupon/:user_id</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -143,7 +143,7 @@
 <p>Updates a user’s rating based on the average of all received reviews.</p>
 
 <h4>Endpoint</h4>
-<p><strong>PUT</strong> <code>/update-user-ratings</code></p>
+<p><strong>PUT</strong> <code>/review/update-user-ratings</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -155,7 +155,7 @@
 
 <hr>
 
-<h3>Example Request for <code>addUserReview</code></h3>
+<h3>Example Request for <code>/review/user</code></h3>
 <pre>
 POST /newUserReview
 Content-Type: application/json
