@@ -1026,7 +1026,7 @@ By default, the notifications sent automatically based on new events, but the ad
 ## Review Endpoints
 
 ### 1. Add User Review
-- **Endpoint:** `POST /review/newUserReview`
+- **Endpoint:** `POST /review/user`
 - **Description:** Adds a review for a user .
 - **Request Body:**
     ```json
@@ -1064,7 +1064,7 @@ By default, the notifications sent automatically based on new events, but the ad
 
 
 ### 2. Add Rental Review
-- **Endpoint:** `POST /review/newRentalReview`
+- **Endpoint:** `POST /review/rental`
 - **Description:** Adds a review for a rental.
 - **Request Body:**
     ```json
@@ -1104,7 +1104,7 @@ By default, the notifications sent automatically based on new events, but the ad
 
 
 ### 3. View Rental Reviews
-- **Endpoint:** `GET /reviews/RentalReview/:rental_id`
+- **Endpoint:** `GET /reviews/Rental/:rental_id`
 - **Description:** Retrieves all reviews for a specific rental.
 - **URL Parameters:** `rental_id`: ID of the rental.
 - **Responses:**
@@ -1138,7 +1138,7 @@ By default, the notifications sent automatically based on new events, but the ad
 
 
 ### 4. View User Reviews
-- **Endpoint:** `GET /review/UserReviews/:userid`
+- **Endpoint:** `GET /review/User/:userid`
 - **Description:** Retrieves all reviews written by a specific user.
 - **URL Parameters:** `userid`: ID of the user.
 - **Responses:**
@@ -1170,7 +1170,7 @@ By default, the notifications sent automatically based on new events, but the ad
         ```
 
 ### 5. Edit Review
-- **Endpoint:** `PUT /review/Info/:review_id/:reviewer_id`
+- **Endpoint:** `PUT /review/:review_id/:reviewer_id`
 - **Description:** Edits an existing review.
 - **URL Parameters:**
     - `review_id`: ID of the review to edit.
@@ -1208,7 +1208,7 @@ By default, the notifications sent automatically based on new events, but the ad
         }
         ```
 ### 6. Delete Review
-- **Endpoint:** `DELETE /review/Review/:review_id`
+- **Endpoint:** `DELETE /review/:review_id`
 - **Description:** Deletes a review.
 - **URL Parameters:**
     - `review_id`: ID of the review to delete.
@@ -1336,7 +1336,7 @@ This document lists the API endpoints for the chat system within the RentItOut p
 
 ## Endpoints
 ### 1. View User of Item
-- **Endpoint:** `POST message/UserOFItem/:id`
+- **Endpoint:** `POST message/user/:itemId`
 - **Description:** Retrieves user details associated with a specific rental item.
 - **Parameters:**
   - `id`: The rental ID of the item.
@@ -1440,7 +1440,7 @@ This document lists the API endpoints for the chat system within the RentItOut p
     ```
 
 ### 4. Get User Details for Chat
-- **Endpoint:** `GET message/userDetailsChat/:userId`
+- **Endpoint:** `GET message/userDetails/:userId`
 - **Description:** Retrieves details of a specific user.
 - **Parameters:**
   - `userId`: ID of the user to retrieve.
@@ -1475,7 +1475,7 @@ This document lists the API endpoints for the chat system within the RentItOut p
     ```
 
 ### 5. Fetch Messages
-- **Endpoint:** `GET message/messages/:senderId/:recepientId`
+- **Endpoint:** `GET message/:senderId/:recepientId`
 - **Description:** Fetches all messages exchanged between two users.
 - **Parameters:**
   - `senderId`: ID of the sender.
@@ -1515,15 +1515,11 @@ This document lists the API endpoints for the chat system within the RentItOut p
     ```
 
 ### 6. Delete Message
-- **Endpoint:** `DELETE message/Messages`
+- **Endpoint:** `DELETE message/:message_id`
 - **Description:** Deletes a specific message by its ID.
 - **Request Body:**
-  - `message_id`: ID of the message to delete.
-   ```json
-      {
-        "message_id": 995289
-      }
-  ```
+  **none**
+ 
 - **Response:**
   - **200 OK**
     ```json
