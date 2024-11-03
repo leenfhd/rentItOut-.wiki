@@ -708,7 +708,7 @@ The Coupon section of the RentItOut API provides endpoints to manage promotional
 # Rental Section
 
 ## Overview
-The Renatl section of the RentItOut API provides endpoints to manage the renting process between both, owner and renter. In addition of specific APIs for Admin to keep tracking with rentals updates.
+ The Renatl section of the RentItOut API provides endpoints to manage the renting process between both, owner and renter. In addition of specific APIs for Admin to keep tracking with rentals updates.
 ---
 ## Note
 The id for the registered user is taken by decoding the token provided, then used to get needed data, and relate the request to the registered user.
