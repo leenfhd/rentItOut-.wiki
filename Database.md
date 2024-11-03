@@ -74,4 +74,4 @@
 <p>The UML diagram below explains how the database was structured and illustrates the relationships between tables.</p>
 
 <!-- Add the UML image -->
-<img src="https://github.com/leenfhd/rentItOut-/blob/Raghad/RentItOut.drawio.png" alt="UML Diagram of the Database" style="width:100%; max-width:600px;">
+<img src="https://github.com/leenfhd/rentItOut-/blob/main/public/images/Rentitout.png" alt="UML Diagram of the Database" style="width:100%; max-width:600px;">
