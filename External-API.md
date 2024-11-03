@@ -77,3 +77,36 @@ Authorization: Bearer YOUR_SECRET_API_KEY</code></pre>
   <li><code>currency</code>: The currency used in the transaction (e.g., <code>usd</code>).</li>
   <li><code>customer</code>: Customer ID associated with a transaction or payment method.</li>
 </ul>
+
+<hr>
+
+<h3>ZegoCloud API</h3>
+
+<h4>Purpose</h4>
+<p>The Zego API generates an authentication token for a user to securely access channels. The token is required for initializing Zego SDK sessions.</p>
+
+<h4>Endpoint</h4>
+<pre><code>http://localhost:8080/rentItOut/vedio/start-call/</code></pre>
+
+<h4>Authentication</h4>
+<p>The token generation requires the user's unique ID and the channel ID they wish to join.</p>
+
+<h4>Request Format</h4>
+<p>Generate a token using the Zego SDK:</p>
+<pre><code>zego.getToken("userID", "channelID");</code></pre>
+<p>Replace <code>userID</code> and <code>channelID</code> with appropriate values.</p>
+
+<h4>Response</h4>
+<p>The response is a Token encrypted authentication details:</p>
+<ul>
+  <li><code>token</code>: A signed JWT with encoded information including user ID, channel ID, and expiration timestamp.</li>
+</ul>
+
+<h4>Example Token</h4>
+<pre><code>{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiIxMjM0NTYiLCJjaGFubmVsSUQiOiJtZWV0aW5nUm9vbTEiLCJleHAiOjE2ODY3MzkyMDB9.Ds8FbN_-GXIMVpBo5Zjd09_g7vFLtqMe5AUpGnZ7hBc"
+}</code></pre>
+
+
+<h4>Frontend Implementation</h4>
+<p>I also built the frontend interface to initialize Zego SDK sessions and authenticate users with generated tokens. This interface allows users to easily join or create channels, with the token generation handled in the background for a seamless experience.</p>
