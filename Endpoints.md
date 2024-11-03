@@ -1257,3 +1257,219 @@ It accepts one or more fields to update
             "error": "Internal Server Error"
         }
         ```
+
+# RentItOut Chat API Endpoints
+
+## Overview
+This document lists the API endpoints for the chat system within the RentItOut platform, including methods for sending messages, retrieving user details, and managing message deletions.
+
+## Endpoints
+### 1. View User of Item
+- **Endpoint:** `POST message/UserOFItem/:id`
+- **Description:** Retrieves user details associated with a specific rental item.
+- **Parameters:**
+  - `id`: The rental ID of the item.
+- **Request Body:** None
+- **Response:**
+  - **200 OK**
+    ```json
+    {
+        "first_name": "taha",
+        "last_name": "Shakhshir",
+        "email": "taha@gmail.com",
+        "phone_number": "0599516693",
+        "address": "zawata",
+        "rating": "4.5",
+        "start_date": "2024-09-30T21:00:00.000Z",
+        "end_date": "2024-10-06T21:00:00.000Z",
+        "late_fee": "15.50",
+        "status_rental": "ongoing",
+        "total_price": "100.00"
+    }
+    ```
+  - **404 Not Found**
+    ```json
+    {
+      "message": "No user data found for the given rental ID"
+    }
+    ```
+  - **500 Internal Server Error**
+    ```json
+    {
+      "error": "Server error"
+    }
+    ```
+
+### 2. Send New Message
+- **Endpoint:** `POST message/newMessage`
+- **Description:** Sends a new message between two users.
+- **Request Body:**
+    ```json
+    {
+  "sender_id": 3,
+  "receiver_id":1,
+  "rental_id": 11,
+  "messageType": "text",
+  "content": "Hello"
+    }
+    ```
+- **Response:**
+  - **200 OK**
+    ```json
+    {
+      "message": "Message sent successfully"
+    }
+    ```
+  - **404 Not Found**
+    ```json
+    {
+      "message": "Message sending failed"
+    }
+    ```
+  - **500 Internal Server Error**
+    ```json
+    {
+      "error": "Internal Server Error"
+    }
+    ```
+
+### 3. View All Users
+- **Endpoint:** `GET message/AllUser`
+- **Description:** Retrieves a list of all users.
+- **Request Body:** None
+- **Response:**
+  - **200 OK**
+    ```json
+    [
+      {
+        "user_id": 1,
+        "first_name": "Marah",
+        "last_name": "Shakhshir",
+        "email": "marah@example.com"
+      },
+      {
+        "user_id": 2,
+        "first_name": "taha",
+        "last_name": "Shakhshir",
+        "email": "taha@example.com"
+      }
+    ]
+    ```
+  - **404 Not Found**
+    ```json
+    {
+      "error": "No users found"
+    }
+    ```
+  - **500 Internal Server Error**
+    ```json
+    {
+      "error": "Server error"
+    }
+    ```
+
+### 4. Get User Details for Chat
+- **Endpoint:** `GET message/userDetailsChat/:userId`
+- **Description:** Retrieves details of a specific user.
+- **Parameters:**
+  - `userId`: ID of the user to retrieve.
+- **Request Body:** None
+- **Response:**
+  - **200 OK**
+    ```json
+    {
+      "user_id": 1,
+      "first_name": "Naser",
+      "last_name": "Shakhshir",
+      "email": "Naser@example.com",
+      "password": "123456",
+      "phone_number": "0599516693",
+      "address": "zawata",
+      "rating": "4.5",
+      "role": "renter",
+      "create_at": "2024-10-07T22:09:12.000Z"
+    }
+    ```
+  - **404 Not Found**
+    ```json
+    {
+      "error": "User not found"
+    }
+    ```
+  - **500 Internal Server Error**
+    ```json
+    {
+      "error": "Internal Server Error"
+    }
+    ```
+
+### 5. Fetch Messages
+- **Endpoint:** `GET message/messages/:senderId/:recepientId`
+- **Description:** Fetches all messages exchanged between two users.
+- **Parameters:**
+  - `senderId`: ID of the sender.
+  - `recepientId`: ID of the recipient.
+- **Request Body:** None
+- **Response:**
+  - **200 OK**
+    ```json
+    [
+      {
+        "message_id": 123456,
+        "sender_id": 1,
+        "receiver_id": 2,
+        "content": "Hello!",
+        "created_at": "2024-01-01T12:00:00Z"
+      },
+      {
+        "message_id": 123457,
+        "sender_id": 2,
+        "receiver_id": 1,
+        "content": "Hi there!",
+        "created_at": "2024-01-01T12:01:00Z"
+      }
+    ]
+    ```
+  - **404 Not Found**
+    ```json
+    {
+      "error": "No messages found"
+    }
+    ```
+  - **500 Internal Server Error**
+    ```json
+    {
+      "error": "Internal Server Error"
+    }
+    ```
+
+### 6. Delete Message
+- **Endpoint:** `DELETE message/Messages`
+- **Description:** Deletes a specific message by its ID.
+- **Request Body:**
+  - `message_id`: ID of the message to delete.
+   ```json
+      {
+        "message_id": 995289
+      }
+  ```
+- **Response:**
+  - **200 OK**
+    ```json
+    {
+      "message": "Message deleted successfully",
+      "affectedRows": 1
+    }
+    ```
+  - **404 Not Found**
+    ```json
+    {
+      "message": "Message not found"
+    }
+    ```
+  - **500 Internal Server Error**
+    ```json
+    {
+      "error": "Internal Server Error"
+    }
+    ```
