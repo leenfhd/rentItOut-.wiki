@@ -1172,3 +1172,88 @@ It accepts one or more fields to update
             "error": "Internal Server Error"
         }
         ```
+
+### 7. Search Review by Name
+- **Endpoint:** `GET /review/data/:name`
+- **Description:** Searches for reviews by the name provided in the URL parameter.
+- **URL Parameters:**
+    - `name`: The name to search for in reviews.
+- **Responses:**
+    - **200 OK**
+        ```json
+        [
+            {
+                "review_id": 2,
+        "rental_id": null,
+        "reviewer_id": 3,
+        "reviewer_user_id": null,
+        "rating": "4.0",
+        "comment": "Updated 2 comment.",
+        "created_at": "2024-11-01T14:49:10.000Z",
+        "first_name": "Naser",
+        "last_name": "Shakhshir"
+            }
+        ]
+        ```
+    - **404 Not Found**
+        ```json
+        {
+            "message": "No reviews found for the given name"
+        }
+        ```
+    - **400 Bad Request**
+        ```json
+        {
+            "error": "Name parameter is required"
+        }
+        ```
+    - **500 Internal Server Error**
+        ```json
+        {
+            "error": "Internal Server Error"
+        }
+        ```
+
+### 8. Send Coupon
+- **Endpoint:** `GET /review/send-coupon/:user_id`
+- **Description:** Checks the user's ratings and sends a coupon if they meet the criteria.
+- **URL Parameters:**
+    - `user_id`: The ID of the user to whom the coupon will be sent.
+- **Responses:**
+    - **200 OK**
+        ```json
+        {
+            "message": "Coupon sent successfully!",
+            "coupon": "SUMMER2024"
+        }
+        ```
+    - **400 Bad Request**
+        ```json
+        {
+            "message": "Conditions not met for sending a coupon."
+        }
+        ```
+    - **500 Internal Server Error**
+        ```json
+        {
+            "error": "Internal Server Error"
+        }
+        ```
+
+### 9. Update User Ratings
+- **Endpoint:** `PUT /review/update-user-ratings`
+- **Description:** Updates the average ratings for all users.
+- **Request Body:** *(no body required)*
+- **Responses:**
+    - **200 OK**
+        ```json
+        {
+            "message": "User ratings updated successfully."
+        }
+        ```
+    - **500 Internal Server Error**
+        ```json
+        {
+            "error": "Internal Server Error"
+        }
+        ```
