@@ -101,8 +101,85 @@
 
 <hr>
 
-<h3>Frontend Integration</h3>
-<p>The frontend for the chat functionality should handle user interactions for messaging, displaying chat histories, and retrieving user details. Future enhancements could include real-time message updates and a notification system. This section can be updated with specific frontend implementation details.</p>
+<h1>📱 Flutter Chat App</h1>
+
+<h2>Overview</h2>
+<p>This Flutter chat app provides a streamlined user interface for real-time communication. It includes functionalities like sending and receiving messages, deleting messages, and viewing user details. The app leverages <code>http</code> for API requests to interact with the backend and <code>FutureBuilder</code> to handle asynchronous data fetching.</p>
+
+<h2>Features</h2>
+<ul>
+    <li><strong>User List</strong>: Display a list of available users to chat with.</li>
+    <li><strong>Real-time Messaging</strong>: Send and receive text messages between users.</li>
+    <li><strong>User Details</strong>: View detailed user information.</li>
+    <li><strong>Delete Messages</strong>: Remove messages from the chat view.</li>
+</ul>
+
+<h2>Project Structure</h2>
+<pre>
+lib/
+├── main.dart                 # Entry point of the app
+├── controller/
+│   └── controller.dart       # Handles data fetching from the backend
+├── view/
+│   ├── home.dart             # User List Screen
+│   └── chatscreen.dart       # Chat screen with messaging functionalities
+└── ApiService.dart           # Contains API functions to interact with backend
+</pre>
+
+<h2>Installation</h2>
+<ol>
+    <li><strong>Clone the Repository</strong>:
+        <pre><code>git clone https://github.com/leenfhd/rentItOut-/frontend.git
+cd frontend/lib</code></pre>
+    </li>
+    <li><strong>Install Dependencies</strong>:
+        <p>Run the following command in the project root to install dependencies:</p>
+        <pre><code>flutter pub get</code></pre>
+    </li>
+    <li><strong>Run the App</strong>:
+        <p>Start the app using the following command:</p>
+        <pre><code>flutter run</code></pre>
+    </li>
+</ol>
+
+<h2>Code Walkthrough</h2>
+
+<h3>Main File (<code>main.dart</code>)</h3>
+<p>The <code>main.dart</code> file initializes the app with <code>MyApp</code>, which sets up the <code>MaterialApp</code> theme and defines <code>Home</code> as the initial screen.</p>
+
+<h3>API Service (<code>ApiService.dart</code>)</h3>
+<p><code>ApiService</code> class contains HTTP methods to interact with the backend:</p>
+<ul>
+    <li><strong><code>sendMessage</code></strong>: Sends a new message.</li>
+    <li><strong><code>fetchMessages</code></strong>: Retrieves messages between a sender and recipient.</li>
+    <li><strong><code>fetchAllUsers</code></strong>: Fetches a list of all users.</li>
+    <li><strong><code>fetchUserDetails</code></strong>: Gets detailed information for a specific user.</li>
+    <li><strong><code>deleteMessage</code></strong>: Deletes a message by ID.</li>
+</ul>
+
+<h3>Home Screen (<code>home.dart</code>)</h3>
+<p>Displays a list of users with the following capabilities:</p>
+<ul>
+    <li>Tapping a user navigates to the <code>ChatScreen</code>.</li>
+    <li>Viewing user information by tapping the account icon in the app bar.</li>
+</ul>
+
+<h3>Chat Screen (<code>chatscreen.dart</code>)</h3>
+<p>Facilitates messaging between users:</p>
+<ul>
+    <li><strong><code>loadMessages</code></strong>: Loads previous messages with a user.</li>
+    <li><strong><code>sendMessage</code></strong>: Sends a new message.</li>
+    <li><strong><code>deleteMessage</code></strong>: Deletes a selected message from the conversation.</li>
+</ul>
+
+<h2>Screenshots</h2>
+<p><em>Include screenshots of the home screen, chat screen, and user details dialog for better visualization.</em></p>
+
+<h2>Future Enhancements</h2>
+<ul>
+    <li><strong>Real-time Updates</strong>: Integrate WebSocket for live message updates.</li>
+</ul>
+
 
 <hr>
 
