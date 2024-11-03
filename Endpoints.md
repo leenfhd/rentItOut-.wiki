@@ -50,39 +50,6 @@ The User section of the RentItOut API offers endpoints for user account manageme
     }
     ```
 
-- **Forgot Password**
-
-  **POST** `http://localhost:8080/rentItOut/users/forgotpassword`
-  - **Request**:
-    ```json
-    {
-      "email": "user@example.com"
-    }
-    ```
-  - **Response**:
-    ```json
-    {
-      "message": "Password reset link sent to your email."
-    }
-    ```
-
-- **Reset Password**
-
-  **POST** `http://localhost:8080/rentItOut/users/resetpassword/:token`
-  - **Request**:
-    ```json
-    {
-      "token": "RESET_TOKEN_HERE",
-      "newPassword": "newsecurepassword"
-    }
-    ```
-  - **Response**:
-    ```json
-    {
-      "message": "Password has been reset successfully."
-    }
-    ```
-
 ### User Profile
 
 - **Retrieve Current User Profile**
