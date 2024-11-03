@@ -10,7 +10,7 @@
 <p>This function allows a renter to add a new review for another user who rented an item from him.</p>
 
 <h4>Endpoint</h4>
-<p><strong>POST</strong> <code>/user</code></p>
+<p><strong>POST</strong> <code>/review/user</code></p>
 
 <h4>Workflow</h4>
 <ol>
@@ -27,7 +27,7 @@
 <p>This function allows users to add reviews specifically for rentals.</p>
 
 <h4>Endpoint</h4>
-<p><strong>POST</strong> <code>/rental</code></p>
+<p><strong>POST</strong> <code>/review/rental</code></p>
 
 <h4>Workflow</h4>
 <ol>
