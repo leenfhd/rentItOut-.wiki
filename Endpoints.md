@@ -436,7 +436,7 @@ The Items section of the RentItOut API provides endpoints for managing item list
                 "availability_status": "available",
                 "created_at": "2024-10-27T14:29:26.000Z",
                 "updated_at": "2024-10-27T14:29:26.000Z",
-                "image": null
+                "image": ""
             },
             {
                 "item_id": 32,
@@ -459,20 +459,38 @@ The Items section of the RentItOut API provides endpoints for managing item list
     }
     ```
 
-- **Update Item (With Image Upload)**
+- **Update Item **
   **PATCH** `/rentItOut/items/:id`
   - **Request**:
     ```json
-    {
-      "name": "updateditem",
-      "description": "updated description"
-    }
+   {
+  "name": "laptob",
+  "description": "Updated description of the item",
+  "price_per_day": 15,
+  "availability_status": "Unavailable",
+  "category_id": 5,
+  "owner_id": 1,
+  "image": "http://example.com/updated_image.jpg"
+}
+
     ```
   - **Response**:
     ```json
     {
-      "message": "Item updated successfully."
+    "status": "success",
+    "data": {
+        "data": {
+            "item_id": "37",
+            "name": "laptob",
+            "description": "Updated description of the item",
+            "price_per_day": 15,
+            "availability_status": "Unavailable",
+            "category_id": 5,
+            "owner_id": 1,
+            "image": "http://example.com/updated_image.jpg"
+        }
     }
+}
     ```
 
 - **Delete Item**
@@ -493,8 +511,8 @@ The Items section of the RentItOut API provides endpoints for managing item list
         "id": "1",
         "name": "item1",
         "description": "description for item1",
-        "ownerId": "owner123"
-      }
+        "ownerId": "1"
+      }....
     ]
     ```
 
@@ -514,15 +532,15 @@ The Wishlist section of the RentItOut API provides endpoints to allow users to m
 - **Request**:
     ```json
     {
-      "user_id": "user123",
-      "item_id": "item456"
+      "user_id": "1",
+      "item_id": "6"
     }
     ```
 - **Response**:
     ```json
     {
       "status": "success",
-      "wishlistId": "789"
+      "wishlistId": "6"
     }
     ```
 
@@ -535,16 +553,16 @@ The Wishlist section of the RentItOut API provides endpoints to allow users to m
 - **Path Parameter**:
   - `user_id`: The unique identifier of the user whose wishlist items are to be retrieved.
 - **Example**:
-    - Request: `GET /rentItOut/wishlist/user123`
+    - Request: `GET /rentItOut/wishlist/1`
 - **Response**:
     ```json
     {
       "status": "success",
       "data": [
         {
-          "wishlist_id": "789",
-          "user_id": "user123",
-          "item_id": "item456",
+          "wishlist_id": "6",
+          "user_id": "1",
+          "item_id": "6",
           "item_name": "Sample Item",
           "item_description": "Description of the sample item"
         }
